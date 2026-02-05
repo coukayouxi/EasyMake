@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyMake - 可视化前端编辑器</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部工具栏 -->
+        <header class="toolbar">
+            <div class="toolbar-section">
+                <h1 class="logo">EasyMake</h1>
+            </div>
+            <div class="toolbar-section">
+                <button id="newProject" class="btn btn-primary"><i class="fas fa-file"></i> 新建项目</button>
+                <button id="saveProject" class="btn btn-primary"><i class="fas fa-save"></i> 保存项目</button>
+                <button id="loadProject" class="btn btn-primary"><i class="fas fa-folder-open"></i> 加载项目</button>
+                <button id="exportJson" class="btn btn-secondary"><i class="fas fa-file-export"></i> 导出JSON</button>
+                <input type="file" id="importJson" accept=".json" style="display: none;">
+                <button id="importBtn" class="btn btn-secondary"><i class="fas fa-file-import"></i> 导入JSON</button>
+            </div>
+            <div class="toolbar-section">
+                <button id="undo" class="btn btn-secondary"><i class="fas fa-undo"></i> 撤销</button>
+                <button id="redo" class="btn btn-secondary"><i class="fas fa-redo"></i> 重做</button>
+            </div>
+            <div class="toolbar-section">
+                <button id="generateHtml" class="btn btn-success"><i class="fas fa-code"></i> 生成HTML</button>
+                <button id="preview" class="btn btn-success"><i class="fas fa-eye"></i> 预览</button>
+                <button id="clearCanvas" class="btn btn-danger"><i class="fas fa-trash"></i> 清空画布</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- 左侧组件面板 -->
+            <aside class="components-panel">
+                <h3>组件库</h3>
+                <div class="component-list">
+                    <div class="component-item" draggable="true" data-component-type="text">
+                        <i class="fas fa-font"></i> 文本
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="heading">
+                        <i class="fas fa-heading"></i> 标题
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="paragraph">
+                        <i class="fas fa-paragraph"></i> 段落
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="input">
+                        <i class="fas fa-keyboard"></i> 输入框
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="textarea">
+                        <i class="fas fa-align-left"></i> 文本域
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="checkbox">
+                        <i class="fas fa-check-square"></i> 复选框
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="radio">
+                        <i class="fas fa-dot-circle"></i> 单选按钮
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="select">
+                        <i class="fas fa-caret-down"></i> 下拉选择
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="button">
+                        <i class="fas fa-square"></i> 按钮
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="link">
+                        <i class="fas fa-link"></i> 链接
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="image">
+                        <i class="fas fa-image"></i> 图片
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="video">
+                        <i class="fas fa-video"></i> 视频
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="audio">
+                        <i class="fas fa-music"></i> 音频
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="container">
+                        <i class="fas fa-th-large"></i> 容器
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="grid">
+                        <i class="fas fa-th"></i> 网格
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="flex">
+                        <i class="fas fa-columns"></i> 弹性布局
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="list">
+                        <i class="fas fa-list"></i> 列表
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="table">
+                        <i class="fas fa-table"></i> 表格
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="form">
+                        <i class="fas fa-wpforms"></i> 表单
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="navigation">
+                        <i class="fas fa-bars"></i> 导航
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="tabs">
+                        <i class="fas fa-folder"></i> 选项卡
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="accordion">
+                        <i class="fas fa-plus-square"></i> 手风琴
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="modal">
+                        <i class="fas fa-window-maximize"></i> 模态框
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="alert">
+                        <i class="fas fa-exclamation-triangle"></i> 提示框
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="badge">
+                        <i class="fas fa-tag"></i> 标签
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="card">
+                        <i class="fas fa-id-card"></i> 卡片
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="progress">
+                        <i class="fas fa-tasks"></i> 进度条
+                    </div>
+                    <div class="component-item" draggable="true" data-component-type="spinner">
+                        <i class="fas fa-spinner"></i> 加载动画
+                    </div>
+                </div>
+            </aside>
+
+            <!-- 中间设计区域 -->
+            <main class="design-area">
+                <div class="canvas-container">
+                    <div id="canvas" class="canvas">
+                        <!-- 组件将在这里被拖拽和放置 -->
+                    </div>
+                </div>
+            </main>
+
+            <!-- 右侧属性面板 -->
+            <aside class="properties-panel">
+                <div class="resize-handle-panel"></div>
+                <h3>属性面板</h3>
+                <div id="propertiesContent">
+                    <div class="no-selection">请选择一个组件以编辑属性</div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- 右键菜单 -->
+    <div id="contextMenu" class="context-menu">
+        <ul>
+            <li id="editComponent"><i class="fas fa-edit"></i> 编辑</li>
+            <li id="duplicateComponent"><i class="fas fa-copy"></i> 复制</li>
+            <li id="deleteComponent"><i class="fas fa-trash"></i> 删除</li>
+            <li id="bringToFront"><i class="fas fa-arrow-up"></i> 置于顶层</li>
+            <li id="sendToBack"><i class="fas fa-arrow-down"></i> 置于底层</li>
+        </ul>
+    </div>
+
+    <!-- 对齐辅助线 -->
+    <div id="alignLines" class="align-lines">
+        <div class="h-line" id="hLine"></div>
+        <div class="v-line" id="vLine"></div>
+    </div>
+
+    <!-- HTML输出模态框 -->
+    <div id="htmlModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close">&times;</span>
+                <h2>生成的HTML代码</h2>
+            </div>
+            <div class="modal-body">
+                <textarea id="htmlOutput" readonly></textarea>
+                <button id="copyHtml" class="btn btn-primary">复制代码</button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="js/app.js"></script>
+    <script src="js/event.js"></script>
+    <script>
+        // 初始化编辑器和事件管理器
+        document.addEventListener('DOMContentLoaded', () => {
+            // 先创建编辑器实例
+            window.easymakeEditor = new EasyMakeEditor();
+            
+            // 然后创建事件管理器实例并初始化
+            window.eventManager = new EventManager();
+            window.eventManager.init(window.easymakeEditor);
+        });
+    </script>
+</body>
+</html>
